@@ -1,0 +1,535 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Mail, Phone, Sparkles, Send, ExternalLink, Globe, Target, Users, Layout, MousePointer2, Camera, Briefcase, MapPin, Coffee, ArrowUpRight, GraduationCap, Heart, Dumbbell, Moon, Music, Star } from 'lucide-react';
+
+const easing = [0.16, 1, 0.3, 1];
+const fadeInUp = {
+  hidden: { y: 30, opacity: 0 },
+  visible: { y: 0, opacity: 1, transition: { duration: 0.8, ease: easing } }
+};
+
+const floatAnim = {
+  animate: {
+    y: [0, -10, 0],
+    transition: {
+      duration: 5,
+      repeat: Infinity,
+      ease: "easeInOut"
+    }
+  }
+};
+
+const App = () => {
+  return (
+    <div className="min-h-screen bg-white text-zinc-900 font-sans selection:bg-purple-100 overflow-x-hidden">
+      
+      {/* 核心弥散背景装饰 */}
+      <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-[-10%] right-[-10%] w-[70vw] h-[70vw] rounded-full bg-purple-100/60 blur-[120px] opacity-70"></div>
+        <div className="absolute bottom-[10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-fuchsia-50/50 blur-[100px] opacity-60"></div>
+      </div>
+
+      {/* 极简导航 */}
+      <nav className="fixed top-0 w-full z-50 px-6 py-6 md:px-12 flex justify-between items-center bg-white/40 backdrop-blur-xl border-b border-purple-100/50">
+        <a href="#" className="text-xl font-black tracking-tighter text-zinc-900 uppercase">Renata Zhuo</a>
+        <div className="flex items-center space-x-6 md:space-x-10">
+          <div className="hidden md:flex space-x-10 text-[10px] font-bold tracking-[0.3em] uppercase text-zinc-500">
+            <a href="#core-value" className="hover:text-purple-600 transition-colors">Core Value</a>
+            <a href="#resume" className="hover:text-purple-600 transition-colors">Experience</a>
+            <a href="#projects" className="hover:text-purple-600 transition-colors">Cases</a>
+            <a href="#about-more" className="hover:text-purple-600 transition-colors">More</a>
+          </div>
+          <a 
+            href="#contact" 
+            className="group px-5 py-2.5 border-2 border-purple-600 rounded-full text-[10px] font-black uppercase tracking-widest text-purple-600 hover:bg-purple-600 hover:text-white transition-all duration-300 flex items-center gap-2"
+          >
+            Contact Me <Send size={12} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+          </a>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="relative z-10 pt-32 lg:pt-0 px-6 md:px-12 max-w-[1400px] mx-auto min-h-screen flex items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center w-full">
+          
+          <motion.div initial="hidden" animate="visible" variants={fadeInUp} className="lg:col-span-6">
+            <div className="mb-6 flex items-center gap-4">
+              <div className="w-12 h-[2px] bg-purple-600"></div>
+              <span className="text-xl md:text-2xl font-black tracking-tighter text-zinc-900">
+                <span className="text-purple-600">0-1</span> 全球化品牌架构师
+              </span>
+            </div>
+            <h1 className="text-5xl md:text-[6rem] font-black tracking-tighter text-zinc-900 leading-[0.85] uppercase italic mb-8">
+              LEAD CREATIVE <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-fuchsia-500">GROWTH</span>
+            </h1>
+            <div className="max-w-xl">
+              <p className="text-xl md:text-2xl text-zinc-400 mb-4 font-light tracking-tight leading-snug">
+                生为内容创意人，更懂对多元渠道说话。
+              </p>
+              <p className="text-lg md:text-xl text-zinc-900 font-bold underline decoration-purple-300 decoration-4 underline-offset-8 italic">
+                O2O 与快消化生态运营专家
+              </p>
+            </div>
+            <div className="mt-12 flex flex-wrap gap-4">
+                <a href="#projects" className="px-10 py-5 bg-zinc-900 text-white text-[11px] font-black uppercase tracking-[0.2em] rounded-full hover:bg-purple-600 transition-all shadow-xl shadow-purple-100">
+                    View Cases
+                </a>
+                <a href="#contact" className="px-10 py-5 border-2 border-zinc-900 text-zinc-900 text-[11px] font-black uppercase tracking-[0.2em] rounded-full hover:bg-zinc-900 hover:text-white transition-all flex items-center gap-2">
+                    Contact Me <MousePointer2 size={12} />
+                </a>
+            </div>
+          </motion.div>
+
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, ease: easing }}
+            className="lg:col-span-6 relative"
+          >
+            <motion.div 
+              animate={{ y: [0, -8, 0], opacity: [0.95, 1, 0.95] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute -bottom-6 -right-2 md:right-0 z-20 bg-white/90 backdrop-blur-md border border-purple-100 px-6 py-4 rounded-2xl shadow-2xl shadow-purple-900/10 flex items-center gap-3"
+            >
+              <div className="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse"></div>
+              <div>
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400">Current Focus</p>
+                <p className="text-xs md:text-sm font-bold text-zinc-900">Overseas / Consultant</p>
+              </div>
+            </motion.div>
+
+            <motion.div 
+              variants={floatAnim}
+              animate="animate"
+              className="relative aspect-video w-full overflow-hidden rounded-[2.5rem] md:rounded-[3.5rem] border-[8px] border-white shadow-2xl bg-zinc-50 group"
+            >
+                <img 
+                    src="https://i.postimg.cc/7Zdn4ggq/mei-xiong-ban-ben.png" 
+                    alt="Renata Global Strategic View" 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-purple-900/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Core Value */}
+      <section id="core-value" className="relative z-10 py-32 px-6 md:px-12 lg:px-24 bg-white/10">
+        <div className="max-w-[1400px] mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            
+            <div className="lg:col-span-4 pt-4">
+              <h2 className="text-5xl md:text-[4.5rem] font-black tracking-tighter text-zinc-900 uppercase italic mb-12">
+                CORE VALUE
+              </h2>
+              <div className="space-y-6 max-w-md">
+                <p className="text-2xl md:text-3xl text-zinc-400 font-light leading-snug tracking-tight">
+                  生为内容创意人，更懂对渠道说话。
+                </p>
+                <p className="text-lg text-zinc-400 font-light leading-relaxed tracking-tight">
+                  我擅长将快消/美妆行业的精细化用户运营方法论，成功迁移至高复杂度业务场景，实现品牌调性的重构与降维打击。
+                </p>
+              </div>
+            </div>
+
+            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-6">
+              {[
+                { 
+                  icon: <Globe className="w-8 h-8 stroke-[1.2]" />, 
+                  title: "13国出海经验", 
+                  desc: "精通跨文化洞察与本地化策略" 
+                },
+                { 
+                  icon: <Target className="w-8 h-8 stroke-[1.2]" />, 
+                  title: "0-1 架构能力", 
+                  desc: "打通 ToB/ToC 资源与增长闭环" 
+                },
+                { 
+                  icon: <Users className="w-8 h-8 stroke-[1.2]" />, 
+                  title: "全域增长实战", 
+                  desc: "内容驱动的高效数字化建设" 
+                },
+                { 
+                  icon: <Layout className="w-8 h-8 stroke-[1.2]" />, 
+                  title: "生活方式重构", 
+                  desc: "品牌调性快消化与社交化" 
+                }
+              ].map((item, idx) => (
+                <div key={idx} className="p-8 md:p-10 bg-[#F9F9F9] rounded-[2.5rem] flex flex-col justify-between items-start border border-zinc-100 group hover:shadow-2xl hover:bg-white transition-all duration-500 min-h-[220px] md:min-h-[260px]">
+                  <div className="text-zinc-900 mb-8 transition-transform duration-500 group-hover:scale-110">
+                    {item.icon}
+                  </div>
+                  <div>
+                    <h4 className="text-xl md:text-2xl font-black text-zinc-900 mb-3 tracking-tighter uppercase">{item.title}</h4>
+                    <p className="text-xs md:text-sm text-zinc-400 font-medium leading-relaxed max-w-[200px]">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Experience */}
+      <section id="resume" className="relative z-10 py-32 px-6 md:px-12">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-4xl md:text-6xl font-black tracking-tighter italic uppercase mb-24">Experience</h2>
+          
+          <div className="space-y-40">
+            {/* Freelance / Independent Period */}
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+              <div className="md:col-span-4">
+                <span className="text-[10px] font-bold text-zinc-400 mb-2 block tracking-widest">2025.01 — PRESENT</span>
+                <h3 className="text-3xl font-black tracking-tighter text-zinc-900 uppercase italic leading-tight">INDEPENDENT <br/><span className="text-sm font-bold text-purple-600">CONSULTANT</span></h3>
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {['自由顾问', '全域策划', '品牌出海', '政府公关', '供应链管理'].map(tag => (
+                    <span key={tag} className="px-3 py-1 bg-zinc-900 text-white text-[9px] font-black rounded-full uppercase italic tracking-widest">{tag}</span>
+                  ))}
+                </div>
+              </div>
+              <div className="md:col-span-8 border-l border-zinc-100 md:pl-10">
+                <p className="text-xl font-bold italic text-zinc-900 mb-6 uppercase">战略策划与品牌再包装项目</p>
+                <div className="space-y-6 text-sm text-zinc-500 font-medium leading-relaxed">
+                  <p className="relative pl-6">
+                    <Briefcase className="absolute left-0 top-1 w-4 h-4 text-purple-600" />
+                    <strong className="text-zinc-900 font-bold block mb-1 underline decoration-purple-100 underline-offset-4">厦门文旅（政府端）：政企联名全域营销</strong>
+                    策划整合湖里区旅游资源，打造「里想护照」一站式IP，成功撬动年轻群体文旅消费。
+                  </p>
+                  <p className="relative pl-6">
+                    <Sparkles className="absolute left-0 top-1 w-4 h-4 text-purple-600" />
+                    <strong className="text-zinc-900 font-bold block mb-1 underline decoration-purple-100 underline-offset-4">Bayer 拜耳：品牌声誉管理整合方案</strong>
+                    以 Viral Video、深度直播、小宇宙播客等媒介组合拳，提供全维度品牌定位与声誉建议。
+                  </p>
+                  <p className="relative pl-6">
+                    <Coffee className="absolute left-0 top-1 w-4 h-4 text-purple-600" />
+                    <strong className="text-zinc-900 font-bold block mb-1 underline decoration-purple-100 underline-offset-4 tracking-tight">跨境茶饮品牌：全链路再包装与供应链 sourcing</strong>
+                  </p>
+                  <p className="relative pl-6 italic">
+                    <MapPin className="absolute left-0 top-1 w-4 h-4 text-zinc-400" />
+                    <span className="text-zinc-400">2025.11 濑户内海国际艺术节志愿者（日本）：国际艺术家作品介绍与游客导览支持。</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* J&T Express */}
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+              <div className="md:col-span-4">
+                <span className="text-[10px] font-bold text-zinc-400 mb-2 block tracking-widest">2019.10 — 2025.01</span>
+                <h3 className="text-3xl font-black tracking-tighter text-zinc-900 uppercase italic leading-tight">J&T Express <br/><span className="text-sm font-bold text-purple-600">(Global HQ)</span></h3>
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {['0-1出海', '东南亚', '拉美', '中东', '梅西代言', 'TikTok', 'Google', '媒介采买'].map(tag => (
+                    <span key={tag} className="px-3 py-1 bg-zinc-100 text-[9px] font-black rounded-full uppercase italic text-zinc-500 border border-zinc-200">{tag}</span>
+                  ))}
+                </div>
+              </div>
+              <div className="md:col-span-8 border-l border-zinc-100 md:pl-10">
+                <p className="text-xl font-bold italic text-zinc-900 mb-6">品牌营销负责人（创始团队）</p>
+                <div className="space-y-6 text-sm text-zinc-500 font-medium leading-relaxed">
+                  <p><strong className="text-zinc-900 font-bold block mb-1">全球化品牌架构：</strong>负责13国新开市场调研与差异化定位，从0到1建立全球BHT品牌健康度模型。</p>
+                  <p><strong className="text-zinc-900 font-bold block mb-1">O2O生态与内容数字化：</strong>打造12万+日活小程序，沉淀700万粉丝。通过海外私域精细化运营，提升中东等地区品牌指数。</p>
+                </div>
+              </div>
+            </div>
+
+            {/* 6e Group */}
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+              <div className="md:col-span-4">
+                <span className="text-[10px] font-bold text-zinc-400 mb-2 block tracking-widest">2015.08 — 2019.08</span>
+                <h3 className="text-3xl font-black tracking-tighter text-zinc-900 uppercase italic leading-tight">6e Group <br /> 睿路传播</h3>
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {['TVC', '明星直播', '电商创意', '跨界营销', 'KOL'].map(tag => (
+                    <span key={tag} className="px-3 py-1 bg-purple-50 text-[9px] font-black rounded-full uppercase italic text-purple-600 border border-purple-100">{tag}</span>
+                  ))}
+                </div>
+              </div>
+              <div className="md:col-span-8 border-l border-zinc-100 md:pl-10 relative">
+                <div className="inline-block relative mb-8">
+                  <motion.div 
+                    initial={{ scale: 0.9, opacity: 0 }}
+                    whileInView={{ scale: 1, opacity: 1 }}
+                    className="relative px-6 py-4 bg-white border border-purple-100 rounded-2xl shadow-xl shadow-purple-900/5"
+                  >
+                    <p className="text-sm font-black text-purple-600 uppercase tracking-widest italic flex items-center gap-2">
+                        <Sparkles size={16} /> “ 快消基因的源头，创意大爆发时期 ”
+                    </p>
+                  </motion.div>
+                </div>
+
+                <p className="text-xl font-bold italic text-zinc-900 mb-4 uppercase">策划经理 — 创意副总监</p>
+                <p className="text-sm text-zinc-500 font-medium leading-relaxed mb-8 max-w-2xl">
+                    全案操盘 <span className="text-zinc-900 font-bold">20+ 国际快消/美妆/轻奢/医药</span> 客户，深谙下一个社交趋势。执着于打造真实互动，实现重点客户销量提升 <span className="text-purple-600 font-black">25%</span>。
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 mt-10">
+                  <div className="space-y-3 p-4 bg-zinc-50 rounded-2xl border border-zinc-100">
+                    <h4 className="text-[10px] font-black text-purple-600 uppercase tracking-widest italic">快消餐饮</h4>
+                    <p className="text-xs font-bold text-zinc-600 leading-relaxed tracking-tight">星巴克、汉堡王、雪碧、优衣库</p>
+                  </div>
+                  <div className="space-y-3 p-4 bg-zinc-50 rounded-2xl border border-zinc-100">
+                    <h4 className="text-[10px] font-black text-purple-600 uppercase tracking-widest italic">美妆日化</h4>
+                    <p className="text-xs font-bold text-zinc-600 leading-relaxed tracking-tight">巴黎欧莱雅、雅诗兰黛、妮维雅、CHANEL</p>
+                  </div>
+                  <div className="space-y-3 p-4 bg-zinc-50 rounded-2xl border border-zinc-100">
+                    <h4 className="text-[10px] font-black text-purple-600 uppercase tracking-widest italic">轻奢高定</h4>
+                    <p className="text-xs font-bold text-zinc-600 leading-relaxed tracking-tight">LVMH CHADON、LAMER</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Meitu */}
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+              <div className="md:col-span-4">
+                <span className="text-[10px] font-bold text-zinc-400 mb-2 block tracking-widest">Early Career — 2015.08</span>
+                <h3 className="text-3xl font-black tracking-tighter text-zinc-900 uppercase italic leading-tight">Meitu <br/><span className="text-sm font-bold text-purple-600">(美图公司)</span></h3>
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {['用户运营', '社交产品', 'HTML5'].map(tag => (
+                    <span key={tag} className="px-3 py-1 bg-zinc-100 text-[9px] font-black rounded-full uppercase italic text-zinc-500 border border-zinc-200">{tag}</span>
+                  ))}
+                </div>
+              </div>
+              <div className="md:col-span-8 border-l border-zinc-100 md:pl-10">
+                <p className="text-xl font-bold italic text-zinc-900 mb-6 uppercase">产品运营（校招）</p>
+                <div className="space-y-4 text-sm text-zinc-500 font-medium leading-relaxed mb-6">
+                  <p>
+                    美拍、美颜相机、美图秀秀活动策划；主导<span className="text-zinc-900 font-bold italic underline decoration-purple-200 underline-offset-4 decoration-2">「中国首份自拍报告」</span>。
+                  </p>
+                  <p>
+                    见证美妆相机 0-1 产品搭建与需求挖掘全过程。
+                  </p>
+                </div>
+                <div className="pt-4 border-t border-zinc-50">
+                   <p className="text-[11px] font-bold text-zinc-400 tracking-wider flex items-center gap-2">
+                      <Sparkles size={12} className="text-purple-400" />
+                      还有4A奥美公关、政府部门的实习经验噢～
+                   </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Case Studies */}
+      <section id="projects" className="py-32 px-6 md:px-12 bg-zinc-900 text-white rounded-[4rem] mx-4 md:mx-12 overflow-hidden">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-24 gap-8">
+            <div>
+                <h2 className="text-4xl md:text-6xl font-black tracking-tighter italic uppercase mb-4">Shiny Cases</h2>
+                <p className="text-zinc-400 text-sm md:text-base font-medium tracking-widest uppercase">From Global Celebrities to Street Lifestyle</p>
+            </div>
+            <div className="px-6 py-3 border border-zinc-700 rounded-full text-[10px] font-black uppercase tracking-widest text-zinc-500 italic">
+                Scroll to explore more
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-32">
+            {/* Case 1: Messi */}
+            <div className="group">
+              <div className="aspect-video rounded-[2rem] overflow-hidden bg-zinc-800 mb-8 relative border border-zinc-700">
+                <img src="https://i.postimg.cc/YC0hRTCS/image.png" className="w-full h-full object-cover group-hover:scale-110 transition-all duration-1000 opacity-80" />
+                <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-transparent to-transparent opacity-60"></div>
+                <a href="https://bettertogether.jtexpress.com/" target="_blank" className="absolute bottom-6 right-6 w-14 h-14 bg-white rounded-full flex items-center justify-center text-zinc-900 scale-0 group-hover:scale-100 transition-transform duration-500 shadow-2xl">
+                    <ArrowUpRight size={24} />
+                </a>
+              </div>
+              <div className="space-y-4">
+                <div className="flex flex-wrap gap-2">
+                    {['S级', '整合营销', '体育营销', '权益合规'].map(t => (
+                        <span key={t} className="text-[9px] font-black tracking-widest px-3 py-1 border border-zinc-700 rounded-full uppercase italic text-zinc-500">{t}</span>
+                    ))}
+                </div>
+                <h4 className="text-3xl font-black italic tracking-tighter uppercase">梅西 (Messi) 全球品牌代言</h4>
+                <p className="text-sm text-zinc-400 font-medium leading-relaxed">
+                    <span className="text-purple-400 font-bold">13国权益落地</span>，TK挑战赛与全球媒介采买；负责权益谈判与合规管理，将代言人形象垂直下沉至 BTL 资产、门店及车辆。
+                    <span className="block mt-2">
+                        全球 TikTok 参赛作品 <span className="text-purple-400 font-black">超 10w 份</span>，区域互动率高达 <span className="text-purple-400 font-black">20%</span>，实现极具性价比的流量收割（CPM <span className="text-purple-400 font-black">0.4-0.5💲</span>）。
+                    </span>
+                </p>
+              </div>
+            </div>
+
+            {/* Case 2: Chunwan */}
+            <div className="group">
+              <div className="aspect-video rounded-[2rem] overflow-hidden bg-zinc-800 mb-8 relative border border-zinc-700">
+                <img src="https://i.postimg.cc/rwSXBK94/ji-tu-yu-yuan.png" className="w-full h-full object-cover group-hover:scale-110 transition-all duration-1000 opacity-80" />
+                <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-transparent to-transparent opacity-60"></div>
+                <a href="https://weibo.com/7331922231/MplbBwAsP?refer_flag=1001030103_" target="_blank" className="absolute bottom-6 right-6 w-14 h-14 bg-white rounded-full flex items-center justify-center text-zinc-900 scale-0 group-hover:scale-100 transition-transform duration-500 shadow-2xl">
+                    <ArrowUpRight size={24} />
+                </a>
+              </div>
+              <div className="space-y-4">
+                <div className="flex flex-wrap gap-2">
+                    {['明星合作', '节目植入', 'IP打造', 'IP商城'].map(t => (
+                        <span key={t} className="text-[9px] font-black tracking-widest px-3 py-1 border border-zinc-700 rounded-full uppercase italic text-zinc-500">{t}</span>
+                    ))}
+                </div>
+                <h4 className="text-3xl font-black italic tracking-tighter uppercase">IP营销 春晚豫园大型娱乐跨界</h4>
+                <p className="text-sm text-zinc-400 font-medium leading-relaxed">
+                    艺人谈判与节目合作，通过资源置换<span className="text-purple-400 font-bold">节省 30% 预算</span>，成功打破春晚僵化的硬广逻辑；
+                    <span className="block mt-2">
+                        兔年豫园兔灯被 <span className="text-purple-400 font-black">新闻联播（免费）</span> 传播，吸引王冰冰、苏醒等顶流名人自发传播，实现品牌声誉的大规模出圈。
+                    </span>
+                </p>
+              </div>
+            </div>
+
+            {/* Case 3: Burger King */}
+            <div className="group">
+              <div className="aspect-video rounded-[2rem] overflow-hidden bg-zinc-800 mb-8 relative border border-zinc-700">
+                <img src="https://file.digitaling.com/eImg/uimages/20170917/1505663406834053.jpg" className="w-full h-full object-cover group-hover:scale-110 transition-all duration-1000 opacity-80" />
+                <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-transparent to-transparent opacity-60"></div>
+                <a href="https://www.digitaling.com/projects/23332.html" target="_blank" className="absolute bottom-6 right-6 w-14 h-14 bg-white rounded-full flex items-center justify-center text-zinc-900 scale-0 group-hover:scale-100 transition-transform duration-500 shadow-2xl">
+                    <ArrowUpRight size={24} />
+                </a>
+              </div>
+              <div className="space-y-4">
+                <div className="flex flex-wrap gap-2">
+                    {['全国门店', 'Pop-up', '资源置换', '高性价比'].map(t => (
+                        <span key={t} className="text-[9px] font-black tracking-widest px-3 py-1 border border-zinc-700 rounded-full uppercase italic text-zinc-500">{t}</span>
+                    ))}
+                </div>
+                <h4 className="text-3xl font-black italic tracking-tighter uppercase">汉堡王 X 抖音初期十大BD案例</h4>
+                <p className="text-sm text-zinc-400 font-medium leading-relaxed">
+                    如何让“德式猪肘堡”在中国 market 软着陆？通过通感营销让视觉与味蕾共振。
+                    <span className="block mt-2">
+                        发起 <span className="text-purple-400 font-black italic">#舔到肘算你赢#</span> 趣味挑战，调动用户好奇心，成功提升客户同期销量 <span className="text-purple-400 font-black">125%</span>。
+                    </span>
+                </p>
+              </div>
+            </div>
+
+            {/* Case 4: L'Oreal */}
+            <div className="group">
+              <div className="aspect-video rounded-[2rem] overflow-hidden bg-zinc-800 mb-8 relative border border-zinc-700">
+                <img src="https://i.postimg.cc/RZzVJrsJ/xi-lian-yun-jie-tu.png" className="w-full h-full object-cover group-hover:scale-110 transition-all duration-1000 opacity-80" />
+                <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-transparent to-transparent opacity-60"></div>
+              </div>
+              <div className="space-y-4">
+                <div className="flex flex-wrap gap-2">
+                    {['产品定位', '产品形象', '娱乐营销', '跨界合作'].map(t => (
+                        <span key={t} className="text-[9px] font-black tracking-widest px-3 py-1 border border-zinc-700 rounded-full uppercase italic text-zinc-500">{t}</span>
+                    ))}
+                </div>
+                <h4 className="text-3xl font-black italic tracking-tighter uppercase">欧莱雅新品定位：一朵洗脸云</h4>
+                <p className="text-sm text-zinc-400 font-medium leading-relaxed">
+                    定义夏季清新 Lifestyle，主导漫画动图创意。联动 <span className="text-purple-400 font-bold">ZOO Coffee</span> 进行产品进店合作；
+                    <span className="block mt-2">
+                        配合《奇葩说》制作病毒视频，推动新品上市期间全线品牌讨论度提升 <span className="text-purple-400 font-black">230%</span>。
+                    </span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Education Background */}
+      <section className="relative z-10 py-32 px-6 md:px-12 bg-zinc-50">
+        <div className="max-w-6xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+              <div className="md:col-span-4">
+                <h3 className="text-3xl font-black tracking-tighter text-zinc-900 uppercase italic leading-tight">EDUCATION <br/><span className="text-sm font-bold text-purple-600">BACKGROUND</span></h3>
+              </div>
+              <div className="md:col-span-8 border-l border-zinc-200 md:pl-10">
+                <div className="space-y-12">
+                  <div className="relative pl-8">
+                    <GraduationCap className="absolute left-0 top-1 w-5 h-5 text-purple-600" />
+                    <span className="text-[10px] font-bold text-zinc-400 mb-2 block tracking-widest uppercase">2013 — 2015</span>
+                    <h4 className="text-xl font-black text-zinc-900 uppercase italic tracking-tighter mb-1">中国传媒大学</h4>
+                    <p className="text-sm font-black text-purple-600 mb-4 uppercase italic">（全国 TOP 专业）</p>
+                    <p className="text-sm font-bold text-zinc-600 mb-4">新闻与传播（广告）硕士</p>
+                    <div className="flex flex-wrap gap-2 mb-4">
+                        <span className="px-3 py-1 bg-purple-100 text-purple-600 text-[9px] font-black rounded-full uppercase italic">专业前30%奖学金</span>
+                    </div>
+                    <p className="text-xs text-zinc-400 font-medium leading-relaxed">丁俊杰教授助理研究员</p>
+                  </div>
+
+                  <div className="relative pl-8">
+                    <GraduationCap className="absolute left-0 top-1 w-5 h-5 text-purple-600" />
+                    <span className="text-[10px] font-bold text-zinc-400 mb-2 block tracking-widest uppercase">2008 — 2012</span>
+                    <h4 className="text-xl font-black text-zinc-900 uppercase italic tracking-tighter mb-2">厦门大学嘉庚学院</h4>
+                    <p className="text-sm font-bold text-zinc-600 mb-4">法学学士</p>
+                    <p className="text-xs text-zinc-400 font-medium leading-relaxed">法学院宣传中心主任</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+        </div>
+      </section>
+
+      {/* More About Me */}
+      <section id="about-more" className="relative z-10 py-32 px-6 md:px-12">
+        <div className="max-w-6xl mx-auto">
+            <div className="flex items-center gap-4 mb-16">
+                <div className="w-12 h-px bg-zinc-200"></div>
+                <h3 className="text-2xl font-black italic tracking-tighter uppercase text-zinc-900">更多的我 / <span className="text-purple-600 uppercase">More About Me</span></h3>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {/* 身份标签 */}
+                <div className="md:col-span-2 p-8 bg-zinc-900 rounded-[2.5rem] text-white flex flex-col justify-between group">
+                    <div className="flex justify-between items-start mb-8">
+                        <div className="bg-purple-600 p-3 rounded-2xl group-hover:rotate-12 transition-transform">
+                            <Heart size={20} />
+                        </div>
+                        <div className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-500 italic">Core Personality</div>
+                    </div>
+                    <div>
+                        <h4 className="text-3xl md:text-4xl font-black italic tracking-tighter mb-4">ENFJ 摩羯座</h4>
+                        <p className="text-xl text-purple-300 font-bold uppercase tracking-widest italic">情绪稳定扛把子</p>
+                        <p className="mt-6 text-sm text-zinc-400 font-medium flex items-center gap-2">
+                            <Target size={14} className="text-purple-600" /> 多次 0-1 开拓者
+                        </p>
+                    </div>
+                </div>
+
+                {/* 生活方式与艺术 */}
+                <div className="p-8 bg-purple-50 rounded-[2.5rem] border border-purple-100 flex flex-col justify-between">
+                    <div className="flex flex-wrap gap-2 mb-8">
+                        <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center text-purple-600 shadow-sm"><Coffee size={14} /></div>
+                        <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center text-purple-600 shadow-sm"><Dumbbell size={14} /></div>
+                        <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center text-purple-600 shadow-sm"><Moon size={14} /></div>
+                        <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center text-purple-600 shadow-sm"><Music size={14} /></div>
+                    </div>
+                    <div className="space-y-4">
+                        <ul className="text-xs font-bold text-zinc-900 space-y-3 italic leading-relaxed">
+                            <li className="flex items-start gap-2">热爱咖啡饮料（颇有研究）</li>
+                            <li className="flex items-start gap-2">6年健身习惯</li>
+                            <li className="flex items-start gap-2">天文、玄学爱好者</li>
+                            <li className="flex items-start gap-2 text-purple-600">音乐（演奏与乐理）</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+      </section>
+
+      {/* Footer / Contact */}
+      <footer id="contact" className="py-48 bg-white text-zinc-900 px-6 text-center relative">
+        <h2 className="text-5xl md:text-8xl font-black tracking-tighter mb-16 italic uppercase leading-none">
+          Let's build <br /> <span className="text-purple-600">Global</span> together.
+        </h2>
+        <div className="flex flex-col md:flex-row justify-center gap-12 md:gap-24 mb-20">
+          <div className="flex flex-col items-center gap-3">
+            <Mail className="text-purple-600 w-6 h-6" />
+            <span className="text-xl font-black italic uppercase text-zinc-900">syokei@163.com</span>
+          </div>
+          <div className="flex flex-col items-center gap-3">
+            <Phone className="text-purple-600 w-6 h-6" />
+            <span className="text-xl font-black italic uppercase text-zinc-900">156-9212-4997</span>
+          </div>
+        </div>
+        <a href="https://my.feishu.cn/file/WZlPbvlynoxwAixOhgNc5SZ3n4e" target="_blank" className="inline-flex items-center gap-4 px-12 py-6 bg-zinc-900 text-white rounded-full text-[10px] font-black uppercase tracking-widest hover:bg-purple-600 transition-all shadow-xl shadow-purple-900/10">
+          More Portfolio (ENG) <ExternalLink size={14} />
+        </a>
+      </footer>
+
+    </div>
+  );
+};
+
+export default App;
